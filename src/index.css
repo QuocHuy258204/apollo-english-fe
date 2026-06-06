@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@theme {
+  /* Colors */
+  --color-on-background: #0b1c30;
+  --color-surface-dim: #cbdbf5;
+  --color-outline-variant: #c4c6d0;
+  --color-on-surface: #0b1c30;
+  --color-error: #ba1a1a;
+  --color-on-secondary-container: #642f00;
+  --color-secondary-fixed-dim: #ffb786;
+  --color-primary: #001430;
+  --color-tertiary-fixed: #d4e3ff;
+  --color-surface-container-high: #dce9ff;
+  --color-on-tertiary: #ffffff;
+  --color-on-primary-fixed-variant: #284775;
+  --color-tertiary-container: #002950;
+  --color-on-tertiary-fixed-variant: #004785;
+  --color-secondary-container: #ff8928;
+  --color-on-secondary-fixed: #311300;
+  --color-on-tertiary-container: #3f91ef;
+  --color-inverse-surface: #213145;
+  --color-secondary-fixed: #ffdcc6;
+  --color-on-surface-variant: #43474f;
+  --color-on-error: #ffffff;
+  --color-surface-bright: #f8f9ff;
+  --color-tertiary: #00142d;
+  --color-inverse-primary: #aac7fd;
+  --color-on-primary-fixed: #001b3d;
+  --color-on-primary: #ffffff;
+  --color-secondary: #964900;
+  --color-tertiary-fixed-dim: #a5c8ff;
+  --color-surface-variant: #d3e4fe;
+  --color-surface-container-low: #eff4ff;
+  --color-outline: #747780;
+  --color-inverse-on-surface: #eaf1ff;
+  --color-surface-container-highest: #d3e4fe;
+  --color-on-secondary-fixed-variant: #723600;
+  --color-primary-fixed: #d6e3ff;
+  --color-background: #f8f9ff;
+  --color-surface-tint: #415f8f;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-primary-container: #7490c3;
+  --color-on-error-container: #93000a;
+  --color-error-container: #ffdad6;
+  --color-primary-fixed-dim: #aac7fd;
+  --color-on-tertiary-fixed: #001c3a;
+  --color-primary-container: #002855;
+  --color-surface-container: #e5eeff;
+  --color-on-secondary: #ffffff;
+  --color-surface: #f8f9ff;
+
+  /* Spacing */
+  --spacing-container-margin: 24px;
+  --spacing-grid-gutter: 16px;
+
+  /* Font Family */
+  --font-lexend: "Lexend", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-inter;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-lexend;
+  }
+}
+
+@layer components {
+  .glass-overlay {
+    background: rgba(0, 20, 48, 0.65);
+    backdrop-filter: blur(8px);
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  /* Responsive & Premium Ant Design Table Overrides */
+  .ant-table-wrapper {
+    @apply shadow-sm rounded-xl overflow-hidden border border-slate-100;
+  }
+
+  .ant-table {
+    @apply !bg-transparent;
+  }
+
+  .ant-table-thead > tr > th {
+    @apply !bg-slate-50;
+    @apply !text-[11px] !font-bold !uppercase !tracking-wider !text-slate-500;
+    @apply !border-b !border-slate-100;
+  }
+
+  .ant-table-tbody > tr > td {
+    @apply !border-b !border-slate-50;
+    @apply !transition-colors;
+  }
+
+  .ant-table-tbody > tr:hover > td {
+    @apply !bg-orange-50/30;
+  }
+
+  /* Custom Scrollbar for responsive tables */
+  .ant-table-body::-webkit-scrollbar,
+  .ant-table-content::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .ant-table-body::-webkit-scrollbar-thumb,
+  .ant-table-content::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+  }
+
+  .ant-table-body::-webkit-scrollbar-track,
+  .ant-table-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* FullCalendar Responsive & Premium Overrides */
+  .fc {
+    --fc-border-color: #f1f5f9;
+    --fc-button-bg-color: #ffffff;
+    --fc-button-border-color: #e2e8f0;
+    --fc-button-text-color: #001430;
+    --fc-button-hover-bg-color: #f8fafc;
+    --fc-button-hover-border-color: #cbd5e1;
+    --fc-button-active-bg-color: #002855;
+    --fc-button-active-border-color: #002855;
+    --fc-today-bg-color: #eff6ff;
+    --fc-event-border-color: transparent;
+    --fc-page-bg-color: transparent;
+    
+    @apply font-inter text-sm;
+  }
+
+  .fc .fc-toolbar {
+    @apply flex-col sm:flex-row gap-4 mb-6;
+  }
+
+  .fc .fc-toolbar-title {
+    @apply !text-lg md:!text-2xl font-lexend font-bold text-primary;
+  }
+
+  .fc .fc-button {
+    @apply !shadow-none !rounded-xl !px-4 !py-2 !h-auto !font-medium !transition-all active:!scale-95;
+    @apply !text-xs md:!text-sm;
+  }
+
+  .fc .fc-button-primary:not(:disabled).fc-button-active, 
+  .fc .fc-button-primary:not(:disabled):active {
+    @apply !bg-primary !border-primary !text-white;
+  }
+
+  .fc .fc-button-primary {
+    @apply !bg-white !border-slate-200 !text-slate-700;
+  }
+
+  .fc .fc-button-primary:hover {
+    @apply !bg-slate-50 !border-slate-300;
+  }
+
+  .fc th {
+    @apply !bg-slate-50 !py-3 !text-[10px] md:!text-[11px] !font-bold !uppercase !tracking-wider !text-slate-500 !border-none;
+  }
+
+  .fc td {
+    @apply !border-slate-100;
+  }
+
+  .fc-theme-standard .fc-scrollgrid {
+    @apply !border-slate-100 !rounded-2xl overflow-hidden;
+  }
+
+  .fc-daygrid-day-number {
+    @apply !p-2 !text-xs md:!text-sm font-medium text-slate-600;
+  }
+
+  .fc-event {
+    @apply !rounded-lg !px-2 !py-1 !border-none !shadow-sm !mb-1 !transition-transform hover:!scale-[1.02];
+  }
+
+  .fc-event-title {
+    @apply !font-medium !text-[10px] md:!text-[11px];
+  }
+
+  .fc-list-event {
+    @apply hover:!bg-slate-50 !cursor-pointer;
+  }
+
+  .fc-list-day-cushion {
+    @apply !bg-slate-50/80 !backdrop-blur-sm;
+  }
+
+  .fc-list-event-title {
+    @apply !font-semibold text-primary;
+  }
+
+  @media (max-width: 767px) {
+    .fc .fc-toolbar-title {
+      @apply !text-base;
+    }
+    
+    .fc .fc-button-group {
+      @apply w-full flex;
+    }
+    
+    .fc .fc-button {
+      @apply flex-1 flex justify-center items-center;
+    }
+
+    .fc-header-toolbar {
+      @apply !flex-col gap-3;
+    }
+  }
+}
